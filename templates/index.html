@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vremenska aplikacija</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+
+            <form action="/" method="post">
+
+                <input type="text" placeholder="Vnesi željeno mesto: " name="city">
+
+                <button type="submit">Potrdi izbiro</button>
+
+            </form>
+
+            <h3>Vremenska aplikacija</h3>
+
+        </div>
+
+        <div class="main">
+
+            {% if data %}
+
+                <h1>{{data.name}}</h1>
+
+                <img src="https://openweathermap.org/img/wn/{{data.weather[0].icon}}@2x.png" alt="Weather icon">
+                
+                <h2>Stanje vremena</h2>
+                <p>{{data.weather[0].description}}</p>
+
+                <h2>Temperatura</h2>
+                <p>Temperatura: {{data.main.temp}} °C, 
+                    Vlaga: {{data.main.humidity}}%</p>
+                
+            {% else %}
+
+                <h1>Vnesi željeno iskanje ...</h1>
+
+            {% endif %}
+
+            
+
+        </div>
+
+    </div>
+
+    
+</body>
+</html>
